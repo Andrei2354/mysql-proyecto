@@ -1,0 +1,13 @@
+Options +Indexes +FollowSymLinks
+Options +MultiViews
+
+AddLanguage es .es
+AddLanguage en .en
+AddLanguage fr .fr
+AddLanguage de .de
+
+DirectoryIndex index
+
+DefaultLanguage en
+
+Redirect 302 /testht.php https://www.wikipedia.org

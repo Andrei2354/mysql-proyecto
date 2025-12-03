@@ -1,19 +1,8 @@
-<?php
-include 'db.php';
+<h2>Login</h2>
 
-$user = $_POST['user'];
-$pass = $_POST['pass'];
+<form method="POST" action="lang.php">
+    Usuario: <input type="text" name="user"><br>
+    Contraseña: <input type="password" name="pass"><br>
+    <button type="submit">Entrar</button>
+</form>
 
-$sql = "SELECT * FROM users WHERE username = ? AND password = SHA2(?, 256)";
-$stmt = $conn->prepare($sql);
-$stmt->bind_param("ss", $user, $pass);
-$stmt->execute();
-
-$result = $stmt->get_result();
-
-if ($result->num_rows == 1) {
-    echo "Autenticación correcta. Bienvenido, $user";
-} else {
-    echo "Usuario o contraseña incorrectos.";
-}
-?>
